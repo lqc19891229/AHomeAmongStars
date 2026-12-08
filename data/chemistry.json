@@ -13,28 +13,32 @@
       "composition": {
         "H": 2,
         "O": 1
-      }
+      },
+      "category": "substance"
     },
     "hydrogen": {
       "name": "氢气",
       "formula": "H₂",
       "composition": {
         "H": 2
-      }
+      },
+      "category": "substance"
     },
     "oxygen": {
       "name": "氧气",
       "formula": "O₂",
       "composition": {
         "O": 2
-      }
+      },
+      "category": "substance"
     },
     "carbon": {
       "name": "碳",
       "formula": "C",
       "composition": {
         "C": 1
-      }
+      },
+      "category": "substance"
     },
     "co2": {
       "name": "二氧化碳",
@@ -42,7 +46,8 @@
       "composition": {
         "C": 1,
         "O": 2
-      }
+      },
+      "category": "substance"
     },
     "co": {
       "name": "一氧化碳",
@@ -50,7 +55,8 @@
       "composition": {
         "C": 1,
         "O": 1
-      }
+      },
+      "category": "substance"
     },
     "methane": {
       "name": "甲烷",
@@ -58,7 +64,8 @@
       "composition": {
         "C": 1,
         "H": 4
-      }
+      },
+      "category": "substance"
     },
     "hematite": {
       "name": "赤铁矿",
@@ -66,14 +73,16 @@
       "composition": {
         "Fe": 2,
         "O": 3
-      }
+      },
+      "category": "substance"
     },
     "iron": {
       "name": "铁",
       "formula": "Fe",
       "composition": {
         "Fe": 1
-      }
+      },
+      "category": "substance"
     },
     "silica": {
       "name": "石英",
@@ -81,14 +90,16 @@
       "composition": {
         "Si": 1,
         "O": 2
-      }
+      },
+      "category": "substance"
     },
     "silicon": {
       "name": "硅",
       "formula": "Si",
       "composition": {
         "Si": 1
-      }
+      },
+      "category": "substance"
     }
   },
   "recipes": [
@@ -104,7 +115,8 @@
         "oxygen": 1
       },
       "rate": 500,
-      "cost": 0.03
+      "cost": 0.03,
+      "kind": "reaction"
     },
     {
       "id": "methane",
@@ -119,7 +131,8 @@
         "water": 2
       },
       "rate": 100,
-      "cost": 0.03
+      "cost": 0.03,
+      "kind": "reaction"
     },
     {
       "id": "co",
@@ -133,7 +146,8 @@
         "co": 2
       },
       "rate": 100,
-      "cost": 0.04
+      "cost": 0.04,
+      "kind": "reaction"
     },
     {
       "id": "iron",
@@ -148,7 +162,8 @@
         "co2": 3
       },
       "rate": 100,
-      "cost": 0.05
+      "cost": 0.05,
+      "kind": "reaction"
     },
     {
       "id": "silicon",
@@ -163,7 +178,8 @@
         "co": 2
       },
       "rate": 100,
-      "cost": 0.05
+      "cost": 0.05,
+      "kind": "reaction"
     }
   ],
   "planets": {
@@ -187,5 +203,80 @@
         "co2": 12
       }
     }
-  }
+  },
+  "materials": {
+    "steel": {
+      "name": "钢材",
+      "formula": "Fe + C",
+      "category": "material",
+      "mass_fractions": {
+        "iron": 0.98,
+        "carbon": 0.02
+      }
+    },
+    "quartz_glass": {
+      "name": "石英玻璃",
+      "formula": "SiO₂",
+      "category": "material",
+      "mass_fractions": {
+        "silica": 1
+      }
+    }
+  },
+  "items": {
+    "structural_part": {
+      "name": "结构件",
+      "formula": "钢材",
+      "category": "item",
+      "unit_mass_kg": 10,
+      "mass_fractions": {
+        "steel": 1
+      }
+    }
+  },
+  "manufacturing": [
+    {
+      "id": "steel",
+      "name": "合金加工舱",
+      "kind": "processing",
+      "formula": "9.8 kg 铁 + 0.2 kg 碳 → 10 kg 钢材",
+      "input": {
+        "iron": 9.8,
+        "carbon": 0.2
+      },
+      "output": {
+        "steel": 10
+      },
+      "rate": 2,
+      "cost": 2
+    },
+    {
+      "id": "glass",
+      "name": "玻璃成型炉",
+      "kind": "processing",
+      "formula": "5 kg 石英 → 5 kg 石英玻璃",
+      "input": {
+        "silica": 5
+      },
+      "output": {
+        "quartz_glass": 5
+      },
+      "rate": 3,
+      "cost": 2
+    },
+    {
+      "id": "structure",
+      "name": "结构件工坊",
+      "kind": "assembly",
+      "formula": "10 kg 钢材 → 1 个结构件",
+      "input": {
+        "steel": 10
+      },
+      "output": {
+        "structural_part": 10
+      },
+      "rate": 2,
+      "cost": 1
+    }
+  ]
 }
