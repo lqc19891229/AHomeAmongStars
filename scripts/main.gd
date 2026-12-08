@@ -72,7 +72,7 @@ func build_ui() -> void:
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 14)
 	margin.add_child(root)
-	label(root, "星海归途  /  化学实验舱 v0.1", 30)
+	label(root, "星海归途  /  工业实验舱 v0.2", 30)
 	label(root, "在星海中慢慢采集、加工与积累物质。", 16).modulate = Color("a8bdcb")
 	var overview := panel(root, "舰船状态")
 	status = label(overview, "")
@@ -111,7 +111,7 @@ func build_ui() -> void:
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	industry.add_child(grid)
-	for r in sim.data.recipes:
+	for r in sim.recipes:
 		var machine := panel(grid, r.name)
 		label(machine, r.formula, 18)
 		machine_status[r.id] = label(machine, "", 14)
@@ -133,18 +133,25 @@ func refresh() -> void:
 	info.text = "\n".join(parts) + "\n采集耗电 4 kW"
 	mining.text = "暂停采集" if sim.state.mining else "开始采集"
 	var lines := PackedStringArray(["仓储 %.2f / 500 kg" % sim.total()])
-	for id in sim.data.substances:
-		var sub: Dictionary = sim.data.substances[id]
-		lines.append("%s  %s     %.3f kg" % [sub.name, sub.formula, sim.amount(id)])
+	for id in sim.resources:
+		var sub: Dictionary = sim.resources[id]
+		if sub.category == "item":
+			lines.append("%s     %d 个" % [sub.name, int(round(sim.amount(id) / float(sub.unit_mass_kg)))])
+		else:
+			lines.append("%s  %s     %.3f kg" % [sub.name, sub.formula, sim.amount(id)])
 	inventory.text = "\n".join(lines)
-	for r in sim.data.recipes:
+	for r in sim.recipes:
 		var enabled: bool = sim.state.enabled.get(r.id, false)
 		machine_buttons[r.id].text = "停用" if enabled else "启用"
 		var working := enabled and float(sim.state.energy) > 0.000001
 		for id in r.input:
-			working = working and sim.amount(id) > 0.000001
+			working = working and (sim.amount(id) > 0.000001 if r.kind == "reaction" else sim.amount(id) >= float(r.input[id]))
 		var state_text := "已停用" if not enabled else ("生产就绪" if working else "等待原料或能源")
-		machine_status[r.id].text = "%.0f mol/h · %.0f kW · %s" % [r.rate, float(r.rate)*float(r.cost), state_text]
+		if r.kind == "reaction":
+			machine_status[r.id].text = "%.0f mol/h · %.0f kW · %s" % [r.rate, float(r.rate)*float(r.cost), state_text]
+		else:
+			var progress: Dictionary = sim.state.get("manufacturing_progress", {})
+			machine_status[r.id].text = "%.0f 批/h · %.1f kWh/批 · %.0f%% · %s" % [r.rate, r.cost, float(progress.get(r.id, 0.0))*100.0, state_text]
 	logs.text = "\n".join(PackedStringArray(sim.state.log))
 
 func _process(delta: float) -> void:
