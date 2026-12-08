@@ -1,0 +1,191 @@
+{
+  "atoms": {
+    "H": 1.008,
+    "O": 15.999,
+    "C": 12.011,
+    "Fe": 55.845,
+    "Si": 28.085
+  },
+  "substances": {
+    "water": {
+      "name": "水",
+      "formula": "H₂O",
+      "composition": {
+        "H": 2,
+        "O": 1
+      }
+    },
+    "hydrogen": {
+      "name": "氢气",
+      "formula": "H₂",
+      "composition": {
+        "H": 2
+      }
+    },
+    "oxygen": {
+      "name": "氧气",
+      "formula": "O₂",
+      "composition": {
+        "O": 2
+      }
+    },
+    "carbon": {
+      "name": "碳",
+      "formula": "C",
+      "composition": {
+        "C": 1
+      }
+    },
+    "co2": {
+      "name": "二氧化碳",
+      "formula": "CO₂",
+      "composition": {
+        "C": 1,
+        "O": 2
+      }
+    },
+    "co": {
+      "name": "一氧化碳",
+      "formula": "CO",
+      "composition": {
+        "C": 1,
+        "O": 1
+      }
+    },
+    "methane": {
+      "name": "甲烷",
+      "formula": "CH₄",
+      "composition": {
+        "C": 1,
+        "H": 4
+      }
+    },
+    "hematite": {
+      "name": "赤铁矿",
+      "formula": "Fe₂O₃",
+      "composition": {
+        "Fe": 2,
+        "O": 3
+      }
+    },
+    "iron": {
+      "name": "铁",
+      "formula": "Fe",
+      "composition": {
+        "Fe": 1
+      }
+    },
+    "silica": {
+      "name": "石英",
+      "formula": "SiO₂",
+      "composition": {
+        "Si": 1,
+        "O": 2
+      }
+    },
+    "silicon": {
+      "name": "硅",
+      "formula": "Si",
+      "composition": {
+        "Si": 1
+      }
+    }
+  },
+  "recipes": [
+    {
+      "id": "electro",
+      "name": "水电解舱",
+      "formula": "2H₂O → 2H₂ + O₂",
+      "input": {
+        "water": 2
+      },
+      "output": {
+        "hydrogen": 2,
+        "oxygen": 1
+      },
+      "rate": 500,
+      "cost": 0.03
+    },
+    {
+      "id": "methane",
+      "name": "甲烷合成舱",
+      "formula": "CO₂ + 4H₂ → CH₄ + 2H₂O",
+      "input": {
+        "co2": 1,
+        "hydrogen": 4
+      },
+      "output": {
+        "methane": 1,
+        "water": 2
+      },
+      "rate": 100,
+      "cost": 0.03
+    },
+    {
+      "id": "co",
+      "name": "碳转化舱",
+      "formula": "C + CO₂ → 2CO",
+      "input": {
+        "carbon": 1,
+        "co2": 1
+      },
+      "output": {
+        "co": 2
+      },
+      "rate": 100,
+      "cost": 0.04
+    },
+    {
+      "id": "iron",
+      "name": "冶炼舱",
+      "formula": "Fe₂O₃ + 3CO → 2Fe + 3CO₂",
+      "input": {
+        "hematite": 1,
+        "co": 3
+      },
+      "output": {
+        "iron": 2,
+        "co2": 3
+      },
+      "rate": 100,
+      "cost": 0.05
+    },
+    {
+      "id": "silicon",
+      "name": "硅提炼舱",
+      "formula": "SiO₂ + 2C → Si + 2CO",
+      "input": {
+        "silica": 1,
+        "carbon": 2
+      },
+      "output": {
+        "silicon": 1,
+        "co": 2
+      },
+      "rate": 100,
+      "cost": 0.05
+    }
+  ],
+  "planets": {
+    "ice": {
+      "name": "冰原星",
+      "rates": {
+        "water": 20
+      }
+    },
+    "rock": {
+      "name": "岩石星",
+      "rates": {
+        "hematite": 12,
+        "silica": 8
+      }
+    },
+    "carbon": {
+      "name": "碳质小行星",
+      "rates": {
+        "carbon": 8,
+        "co2": 12
+      }
+    }
+  }
+}
